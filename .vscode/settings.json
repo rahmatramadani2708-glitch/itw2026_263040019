@@ -1,0 +1,7 @@
+{
+  "customFileOrder.rules": {
+    "kuliah": {
+      "order": ["pertemuan3", "pertemuan 4"]
+    }
+  }
+}
