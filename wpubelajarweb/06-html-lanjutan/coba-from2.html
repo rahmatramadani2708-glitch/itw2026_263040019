@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coba input atribut ,check bok dan radio button</title>
+  </head>
+  <body>
+    <h1>Coba input atribut ,check bok dan radio button</h1>
+
+    <form>
+      <label for="nama"
+        >Nama:
+        <input
+          type="text"
+          name="nama"
+          id="nama"
+          autocomplete="off"
+          autofocus
+          required
+        />
+      </label>
+      <br />
+      <h3>hobby</h3>
+      <label for="hobby1"
+        >olahraga
+        <input type="checkbox" name="hobby1" id="hobby1" value="olahraga" />
+      </label>
+      <br />
+      <label for="hobby2"
+        >ngoding
+        <input
+          type="checkbox"
+          name="hobby2"
+          id="hobby2"
+          value="ngoding"
+          checked
+        />
+      </label>
+      <br />
+      <h3>jenis kelamin</h3>
+      <label for="pria">
+        <input type="radio" name="jenis_kelamin" id="pria" value="pria" >Pria
+      </label>
+      <br />
+      <label for="wanita">
+        <input type="radio" name="jenis_kelamin" id="Wanita" value="wanita" >wanita
+      </label>
+      <br />
+
+      <button type="submit">Kirim</button>
+    </form>
+  </body>
+</html>
