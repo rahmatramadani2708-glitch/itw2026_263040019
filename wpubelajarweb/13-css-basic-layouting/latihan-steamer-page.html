@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Z-Gamer | FPS Streamer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, arial, sans-serif;
+      background: linear-gradient(135deg, #460274, #000000);
+      color: #f1f5f9;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      background: linear-gradient(to right, #f59e0b, #fbbf24);
+      color: #0f172a;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+      text-shadow: 1px 1px 2px rgb(0 0 0 / 0.4);
+    }
+
+    .navbar {
+      background-color: #1e293b;
+      padding: 15px 50px;
+      border-bottom: 2px solid #334155;
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+
+    .navbar .nav-logo {
+      float: left;
+      color: #9522f9;
+      font-size: 24px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .navbar .nav-menu {
+      float: right;
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 25px;
+    }
+
+    .navbar .nav-menu li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #3b82f6;
+      transition: width 0.3s;
+    }
+
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    main .bio {
+      background-color: #1e293b;
+      padding: 35px;
+      border-radius: 16px;
+      margin-bottom: 50px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    }
+
+    main .bio img {
+      float: left;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      margin-right: 20px;
+      margin-bottom: 5px;
+    }
+
+    main .bio h2 {
+      margin-bottom: 15px;
+      font-size: 32px;
+      background: linear-gradient(to right, #3b82f6, #ec4899);
+      background-clip: text;
+      color: transparent;
+    }
+
+    main .bio p {
+      margin-bottom: 15px;
+    }
+
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 6px solid white;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgb(0 0 0 / 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      display: block;
+      max-width: 600px;
+    }
+
+    main .card-container .profile-wrapper .badge {
+      background-color: #ef4444;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+    }
+
+    main .schedule {
+      background-color: #0f172a;
+      padding: 30px;
+      border: 1px dashed #3b82f6;
+      margin-bottom: 60px;
+      border-radius: 12px;
+    }
+
+    :is(.schedule, .gallery) h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+    }
+
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    main .schedule ul li:nth-child(even) {
+      background-color: rgb(59 130 246 / 0.1);
+      border-radius: 6px;
+    }
+
+    main .schedule ul li:hover {
+      transform: scale(1.02);
+      color: #ffffff;
+    }
+
+    main .schedule ul li b {
+      color: #ffffff;
+    }
+
+    main .gallery {
+      text-align: center;
+    }
+
+    main .gallery h3 {
+      text-align: left;
+      margin-bottom: 30px;
+      border-left: 6px solid #3b82f6;
+      padding-left: 15px;
+    }
+
+    main .gallery .video-item {
+      display: inline-block;
+      width: 23%;
+      margin: 1%;
+      background-color: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    main .gallery .video-item:hover {
+      box-shadow: 0 10px 20px rgba(92, 0, 184, 0.3);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.5;
+      filter: grayscale(80%);
+    }
+
+    main .gallery .video-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+
+    main .gallery .video-item .video-info h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    main .gallery .video-item .video-info p {
+      font-size: 11px;
+      color: #ffffff;
+    }
+
+    .chat-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      background-color: #5501bb;
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 32px;
+      text-align: center;
+      line-height: 70px;
+      box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+      transition: 0.3s;
+    }
+
+    .chat-btn:hover {
+      background-color: #3e006b;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Promo Banner -->
+  <div class="top-banner">
+    🚀 GABUNG AKADEMICYPTO ! GUNAKAN KODE "CYPTO FOR ALL" UNTUK DISKON 20% REGISTRASI.
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">CRYPTO-INVESTING</a>
+    <ul class="nav-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- About Section -->
+    <section class="bio">
+      <img src="https://i.pinimg.com/736x/f2/ed/a6/f2eda6f15c7dd256bbb1153775898f00.jpg" alt="Z-Gamer Profile" class="bio-img">
+      <h2>The Founder Akademi Crypto</h2>
+      <p>
+        Halo, saya Timothy Ronald! Kreator dan pegiat edukasi seputar investasi, crypto, dan mindset finansial. Perjalanan ini dibangun dari proses belajar mandiri, riset mendalam, serta disiplin mengelola risiko di pasar yang bergerak cepat. Di sini, kita tidak sekadar ikut-ikutan tren, tetapi belajar membaca data, membangun strategi yang rasional, dan mengambil keputusan dengan kepala dingin. Bergabunglah dalam perjalanan ini dan mari tingkatkan literasi finansial bersama!
+      </p>
+    </section>
+
+    <!-- Profile Status -->
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        <img src="https://i.pinimg.com/736x/df/9c/2d/df9c2d8143f7b3013ea107706bfa6358.jpg" alt="Main Profile Display">
+      </figure>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="schedule">
+      <h3>🪙 Jadwal Margin Call</h3>
+      <ul>
+        <li>Senin: <b>19.00 - 22.00</b> (Margin Call)</li>
+        <li>Rabu: <b>19.00 - 22.00</b> (Margin Call)</li>
+        <li>Jumat: <b>20.00 - 23.00</b> (Margin Call)</li>
+        <li>Sabtu: <b>20.00 - 23.00</b> (Margin Call)</li>
+      </ul>
+    </section>
+
+    <!-- Highlights Gallery -->
+    <section class="gallery">
+      <h3>Riwayat Konten</h3>
+
+      <figure class="video-item">
+        <img src="https://i.ytimg.com/vi/Z8-mdLbCa4k/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDESPIwJalq8Ym3V1x6lyxYj_Ph9Q" alt="Clip 1">
+        <figcaption class="video-info">
+          <h4>Tonton ini saat kamu ingin menyerah</h4>
+          <p>145k Views • 1 Hari Yang Lalu</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://i.ytimg.com/vi/lSaMpmpA4rg/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAYSjzuMwFIi31astT_aBM7W2-pLg" alt="Clip 2">
+        <figcaption class="video-info">
+          <h4>Semua Tentang Uang Yang Gak pernah Diajarin DI Sekolah</h4>
+          <p>302K Views • 7 Hari Yang Lalu</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://i.ytimg.com/vi/_n3ELZ4gwE0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDt8pmvzzZK03iCjEyXX48rn-da6Q" alt="Clip 3">
+        <figcaption class="video-info">
+          <h4>Kalau Kamu Lahir Di Keluarga Sederhana Tonton Ini</h4>
+          <p>394k Views • 2 minggu yang lalu</p>
+        </figcaption>
+      </figure>
+
+     
+      </figure>
+    </section>
+  </main>
+
+  <!-- Chat Button -->
+  <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+
+</body>
+
+</html>
