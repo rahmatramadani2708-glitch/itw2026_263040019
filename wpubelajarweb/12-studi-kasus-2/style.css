@@ -9,198 +9,244 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f5f5f5;
-  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
   line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 header {
   text-align: center;
-  padding: 40px 20px;
-  background-color: #1a1a1a;
-  color: white;
+  padding: 48px 20px;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #fff;
 }
 
 header h1 {
-  font-size: 2.5em;
-  margin-bottom: 15px;
+  font-size: 2.75rem;
+  margin-bottom: 14px;
 }
 
 header .genre-tags {
-  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 header .genre-tags .tag {
   display: inline-block;
   background-color: #06b6d4;
+  color: #fff;
   padding: 6px 16px;
-  margin: 0.5px;
-  border-radius: 20px;
-  font-size: 0.9em;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 main {
-  width: 900px;
+  flex: 1;
+  width: 100%;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px 20px;
 }
 
-main .profile-card {
-  background-color: white;
-  padding: 40px;
-  margin: 30px 0;
-  border-radius: 12px;
-  box-shadow: 0.2px 8px rgb(0 0 0 / 0.1);
+.profile-card {
+  background-color: #fff;
+  padding: 40px 32px;
+  margin: 24px 0 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
   text-align: center;
 }
 
-main .profile-card .artist-photo {
-  width: 200px;
-  height: 200px;
+.profile-card .artist-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
   border-radius: 50%;
-  border: 5px solid #06b6d4;
-  margin-bottom: 20px;
+  border: 4px solid #06b6d4;
+  margin-bottom: 24px;
 }
-main .profile-card .bio {
-  max-width: 600px;
+
+.profile-card .bio {
+  max-width: 620px;
   margin: 0 auto;
+  color: #444;
 }
 
-main .profile-card .bio p {
-  margin-bottom: 15px;
+.profile-card .bio p + p {
+  margin-top: 14px;
 }
 
-main .profile-card .stats {
-  margin-top: 30px;
+.profile-card .stats {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-main .profile-card .stats .stat-item {
-  display: inline-block;
-  width: 150px;
-  pad: 20px;
-  background-color: #d8cbcb;
-  margin: 10px 20px;
-  border-radius: 8px;
-  border: 2px solid #07daff;
+.profile-card .stats .stat-item {
+  flex: 1;
+  min-width: 160px;
+  max-width: 220px;
+  padding: 20px 16px;
+  background-color: #f0f9ff;
+  border-radius: 12px;
+  border: 1.5px solid #bae6fd;
 }
 
-main .profile-card .stats .stat-item .stat-value {
-  font-size: 2em;
-  font-weight: bold;
-  color: #06b6d4;
+.profile-card .stats .stat-item .stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0891b2;
+  line-height: 1.2;
+  margin-bottom: 6px;
 }
 
-main .profile-card .stats .stat-item .stat-label {
-  font-size: 0.9em;
-  color: #666;
+.profile-card .stats .stat-item .stat-label {
+  font-size: 0.9rem;
+  color: #555;
 }
 
-main .discograpghy {
-  margin: 50px 0;
+.discography {
+  margin: 48px 0;
 }
 
-main .discograpghy h2,
-main .sosial-links h2 {
+.discography h2,
+.social-links h2 {
   text-align: center;
-  font-size: 2em;
-  margin-bottom: 30px;
+  font-size: 1.9rem;
+  margin-bottom: 28px;
+  color: #111827;
 }
 
-main .discograpghy .album-list {
+.discography .album-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.discography .album-card {
+  width: 240px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
   text-align: center;
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-main .discograpghy .album-list .album-card {
-  width: 200px;
-  margin: 15px;
-  padding: 15px;
-  background-color: white;
+.discography .album-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.discography .album-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
   border-radius: 10px;
-  box-shadow: 0.2px 8px rgb(0 0 0 / 0.1);
+  margin-bottom: 14px;
 }
 
-main .discograpghy .album-list .album-card img {
-  width: 150px;
-  height: 150px;
-  border-radius: 8px;
-  margin-bottom: 10px;
+.discography .album-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: #111827;
 }
 
-main .discograpghy .album-list .album-card h3 {
-  font-size: 1.1em;
-  margin-bottom: 15px;
-
-}
-
-main .discograpghy .album-list .album-card p {
-  font-size: 0.9em;
+.discography .album-card p {
+  font-size: 0.9rem;
   color: #666;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
-main .discograpghy .album-list .album-card .btn-listen {
+.discography .album-card .btn-listen {
+  margin-top: auto;
   display: inline-block;
   background-color: #06b6d4;
-  color: white;
-  padding: 8px 20px;
-  border-radius: 20px;
-  font-size: 0.8em;
+  color: #fff;
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
-main .discograpghy .album-list .album-card .btn-listen:hover {
-  background-color: #03d9ff;
+.discography .album-card .btn-listen:hover {
+  background-color: #0891b2;
 }
 
-main .sosial-links {
+.social-links {
   text-align: center;
-  padding: 40px 20px;
-  border-color: #d8cbcb;
-  border-radius: 12px;
-  margin: 30px 0;
+  background-color: #fff;
+  padding: 36px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  margin: 40px 0 24px;
 }
 
-main .sosial-links .sosial-btn {
+.social-links .social-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-links .social-btn {
   display: inline-block;
-  background-color: #1a1a1a;
-  color: white;
-  padding: 12px 30px;
-  margin: 10px;
-  border-radius: 25px;
+  background-color: #1f2937;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 999px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-main .sosial-links .sosial-btn :hover {
-  background-color: #333;
+.social-links .social-btn:hover {
+  background-color: #06b6d4;
+  transform: translateY(-2px);
 }
 
 footer {
   text-align: center;
-  padding: 30px;
-  background-color: #1a1a1a;
-  color: white;
-  margin-top: 50px;
+  padding: 28px 20px;
+  background-color: #111827;
+  color: #d1d5db;
+  margin-top: 40px;
+  font-size: 0.9rem;
 }
 
-footer p {
-  margin-bottom: 10px;
+footer p + p {
+  margin-top: 8px;
 }
 
-footer  a {
-  color: #06b6d4;
+footer a {
+  color: #22d3ee;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-footer a :hover {
+footer a:hover {
   text-decoration: underline;
 }
